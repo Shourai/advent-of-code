@@ -6,15 +6,15 @@ import math
 
 input = list(map(int, sorted(input)))
 
-
-def solver(counts: dict) -> int:
-    return math.prod(list(counts)[:3])
-
-
 counts = Counter(input).most_common()
 
+
+def solver(counts: list) -> int:
+    return math.prod(k for k, _ in counts)
+
+
 # Part 1
-print(solver(dict(counts)))
+print(solver((counts[:3])))
 
 # Part 2
-print(solver(dict(counts[::-1])))
+print(solver((counts[-3:])))
