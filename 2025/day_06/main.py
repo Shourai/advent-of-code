@@ -21,12 +21,11 @@ def part1():
         if col[-1] == "*":
             for i in range(len(col) - 1):
                 multiplication_list.append(int(col[i]))
+            count += math.prod(multiplication_list)
         elif col[-1] == "+":
             for i in range(len(col) - 1):
                 addition_list.append((int(col[i])))
-        if multiplication_list:
-            count += math.prod(multiplication_list)
-        count += sum(addition_list)
+            count += sum(addition_list)
 
     print(count)
 
@@ -38,7 +37,7 @@ def part2():
     from pprint import pprint
     import math
 
-    with open("./input", "r") as file:
+    with open("./testinput", "r") as file:
         input = [list(line.strip("\n")) for line in file]
 
     transposed = list(map(list, zip(*input)))
