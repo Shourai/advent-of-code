@@ -5,27 +5,30 @@ input = input[0]
 
 
 class Part1:
-    # input = "roygbv"
-    # input = "vbgyor"
-    # input = "vvvvvv"
     def solution(self, input):
         rainbow = ["r", "o", "y", "g", "b", "v"]
-        rainbow_many = len(input) * rainbow
+        pos_prev = 0
+        distance = 0
 
-        pos = 0
+        for ch in input:
+            pos = rainbow.index(ch)
 
-        for idx, col in enumerate(rainbow_many):
-            if col != input[pos]:
-                continue
+            if pos - pos_prev == 0:
+                distance += 6
+            elif pos - pos_prev < 0:
+                distance += pos - pos_prev + 6
+            else:
+                distance += pos - pos_prev
+            pos_prev = pos
 
-            if pos < len(input) - 1:
-                pos += 1
-                continue
-
-            return idx + 6 if input[0] == "r" else idx
+        return distance
 
 
 print(Part1().solution(input))
+# print(Part1().solution("obbvb"))
+# print(Part1().solution("roygbv"))
+# print(Part1().solution("vbgyor"))
+# print(Part1().solution("vvvvvv"))
 
 
 class Part2:
