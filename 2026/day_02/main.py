@@ -14,15 +14,15 @@ class Part1:
 
         pos = 0
 
-        for i in range(len(rainbow_many)):
-            if rainbow_many[i] == input[pos]:
-                if pos < len(input) - 1:
-                    pos += 1
-                else:
-                    if input[0] == "r":
-                        return i + 6
-                    else:
-                        return i
+        for idx, col in enumerate(rainbow_many):
+            if col != input[pos]:
+                continue
+
+            if pos < len(input) - 1:
+                pos += 1
+                continue
+
+            return idx + 6 if input[0] == "r" else idx
 
 
 print(Part1().solution(input))
