@@ -13,23 +13,19 @@ class Part1:
         rainbow_many = len(input) * rainbow
 
         pos = 0
-        distance = 0
 
         for i in range(len(rainbow_many)):
             if rainbow_many[i] == input[pos]:
                 if pos < len(input) - 1:
                     pos += 1
                 else:
-                    break
-            distance = i
-
-        if input[0] == "r":
-            return distance + 7
-        else:
-            return distance + 1
+                    if input[0] == "r":
+                        return i + 6
+                    else:
+                        return i
 
 
-# print(Part1().solution("vvvvvv"))
+print(Part1().solution(input))
 
 
 class Part2:
@@ -64,8 +60,7 @@ class Part2:
                 popped = input.pop(idx)
                 output += popped
 
-        print("".join(output))
-        print(Part1().solution("".join(output)))
+        return Part1().solution("".join(output))
 
 
-Part2().solution(list(input))
+print(Part2().solution(list(input)))
