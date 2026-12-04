@@ -34,11 +34,14 @@ class Part2:
     def count_squares(self):
         count = 0
         for (x1, y1), (x2, y2) in combinations(tree_coords, 2):
-            dx = x1 - x2
-            dy = y1 - y2
+            dx = x2 - x1
+            dy = y2 - y1
 
             p3 = (x1 - dy, y1 + dx)
-            p4 = (x2 - dy, y2 + dx)
+            p3x, p3y = p3
+
+            # p4 = (x2 - dy, y2 + dx)
+            p4 = (p3x + dx, p3y + dy)
 
             if p3 in tree_coords and p4 in tree_coords:
                 count += 1
